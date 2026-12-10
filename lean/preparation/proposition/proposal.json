@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every positive integer $n$, the sum of row $n$ of the OEIS A347293 triangle is the Dirichlet convolution of the square function A000290 and the squared totient function A127473, evaluated at $n$.",
+      "id": "positive-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le k\\le n$, the triangle entry is $T(n,k)=\\sum_{i=1}^{n}\\gcd(1+(i-1)(k-1),n)$. The row sum runs over all $k$ in this range. The displayed double sum uses $x=i-1$ and $y=k-1$.",
+      "id": "triangle-and-shifts",
+      "lean_fragment": "∑ x ∈ Finset.range n, ∑ y ∈ Finset.range n, Nat.gcd (1 + x * y) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\varphi$ is Euler’s totient function and $d$ runs over the positive divisors of $n$.",
+      "id": "divisor-convolution",
+      "lean_fragment": "∑ d ∈ n.divisors, d ^ 2 * (Nat.totient (n / d)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{x=0}^{n-1}\\sum_{y=0}^{n-1}\\gcd(1+xy,n)\n=\\sum_{d\\mid n}d^2\\,\\varphi(n/d)^2.\n$$",
+      "id": "full-equality",
+      "lean_fragment": "(∑ x ∈ Finset.range n, ∑ y ∈ Finset.range n, Nat.gcd (1 + x * y) n) =\n      ∑ d ∈ n.divisors, d ^ 2 * (Nat.totient (n / d)) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2c34a5e9b7a356efda1cce77fa65ccf3a33d9933",
+  "reading": {
+    "en": {
+      "contribution": "The target shifts both indices to zero-based finite ranges and writes the Dirichlet convolution as the prescribed divisor sum. Unfolding the fixed upstream rowSum definition yields precisely this equality for every positive natural row index.",
+      "credit": "Werner Schulte is credited on OEIS A347293, dated 23 January 2022. The FORMULA labels the identity a conjecture. The Trureturing archive records a written counting argument and the pinned theorem proves the full identity-weight row sum.",
+      "motivation": "The conjecture expresses a double sum of greatest common divisors over a triangular row as a single arithmetic-function convolution over positive divisors.",
+      "statement": "Prove that for every positive integer $n$, the sum of row $n$ of the OEIS A347293 triangle is the Dirichlet convolution of the square function A000290 and the squared totient function A127473, evaluated at $n$. Equivalently,\n\n$$\n\\sum_{x=0}^{n-1}\\sum_{y=0}^{n-1}\\gcd(1+xy,n)\n=\\sum_{d\\mid n}d^2\\,\\varphi(n/d)^2.\n$$",
+      "title": "Schulte’s OEIS A347293 conjecture on shifted-product gcd row sums"
+    },
+    "zh": {
+      "contribution": "冻结目标将两重指标换元为从零开始的有限范围，并将狄利克雷卷积写为正因数上的指定求和。固定上游定理展开 rowSum 定义后即为该等式，覆盖全部正自然数行号。",
+      "credit": "OEIS A347293 条目署名 Werner Schulte，日期为 2022 年 1 月 23 日，FORMULA 栏明确称行和恒等式为猜想。Trureturing 档案记载书面计数论证，固定版本的 Lean 定理证明恒等权重下完整的行和公式。",
+      "motivation": "该猜想将三角阵列一行内所有有序指标对的最大公约数双重和化为行号正因数上的单个算术函数卷积。",
+      "statement": "证明对每个正整数 $n$，OEIS A347293 三角阵列第 $n$ 行的行和等于平方函数 A000290 与欧拉函数平方 A127473 的狄利克雷卷积在 $n$ 处的值。等价地，\n\n$$\n\\sum_{x=0}^{n-1}\\sum_{y=0}^{n-1}\\gcd(1+xy,n)\n=\\sum_{d\\mid n}d^2\\,\\varphi(n/d)^2.\n$$",
+      "title": "Schulte 的 OEIS A347293 移位乘积最大公约数行和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164216-C0F2-SchulteA347293ShiftedProductGcdRowSumConvolution",
+  "review_scope": {
+    "boundary_cases": "The first row n = 1 has precisely one gcd value of 1 and one divisor term of 1. Each shifted index includes zero and n−1. The source prescribes positive row numbers.",
+    "correspondence": {
+      "conclusion": "The double finite gcd sum equals the convolution written as the sum over positive divisors of the square of the divisor times the totient squared of the complementary divisor.",
+      "correspondence": "The actual decoded bilingual fields, frozen English README, original OEIS NAME and FORMULA and the frozen Lean definition agree in all substantive conditions and expressions.",
+      "definitions": "The row sum uses the original triangle definition with both indices shifted by one. A000290 is the squares and A127473 is Euler’s totient squared, as confirmed by the source link titles.",
+      "hypotheses": "The row number ranges over all positive natural numbers. Both summation ranges and positive divisibility are represented internally in the Lean expressions.",
+      "reviewer": "site-review-npax7CPDMWbF2J8rcKGi3YRYkcv9TQUUslnFtjHHTn8",
+      "scope": "The complete FORMULA conjecture for the identity-weight row sum is selected. The arbitrary arithmetic-function convolution and multiplicativity in COMMENTS line 204 are separately recorded source subquestions.",
+      "source_statement": "OEIS A347293 FORMULA explicitly conjectures equality of row sums with the Dirichlet convolution of A000290 and A127473. NAME defines the triangle and COMMENTS makes the positive domain and identity weight explicit."
+    },
+    "dependencies": "The target imports Mathlib and uses BigOperators, Finset.range, Nat.gcd, Nat.divisors and Nat.totient. The citation imports Target and the fixed Trureturing module, whose rowSum unfolds to the target left side.",
+    "domains": "The natural row index is strictly positive. Both zero-based indices and the positive divisors are naturals. The arithmetic expressions and equality are natural-valued.",
+    "nonvacuity": "Every positive natural number satisfies the sole hypothesis, both finite ranges are nonempty and every admissible n has the divisor 1.",
+    "preparer": "site-publication-2c34a5e9b7a356efda1cce77fa65ccf3a33d9933",
+    "reviewer": "site-review-npax7CPDMWbF2J8rcKGi3YRYkcv9TQUUslnFtjHHTn8",
+    "source_sha256": "7906d455c1b080ad51054d22eb7f7cccbdf0fdda9ccdd9af8bab16d673d7a119",
+    "target_digest": "4f3adc9bd7540a9a8f5280fb9eddf3a7c886626a0d2048fcdab49ee0b48c9ace"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "FORMULA (%F), “Conjecture: Row sums equal Dirichlet convolution of A000290 and A127473.” The triangle is defined in the entry name (%N).",
+    "path": "README.md",
+    "prior_credit": "The fixed Trureturing theorem proves Schulte’s full row-sum identity for every positive natural row index.",
+    "revision": "2c34a5e9b7a356efda1cce77fa65ccf3a33d9933",
+    "sha256": "7906d455c1b080ad51054d22eb7f7cccbdf0fdda9ccdd9af8bab16d673d7a119"
+  },
+  "source_digest": "7906d455c1b080ad51054d22eb7f7cccbdf0fdda9ccdd9af8bab16d673d7a119",
+  "sources": {
+    "README.md": {
+      "sha256": "7906d455c1b080ad51054d22eb7f7cccbdf0fdda9ccdd9af8bab16d673d7a119"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (∑ x ∈ Finset.range n, ∑ y ∈ Finset.range n, Nat.gcd (1 + x * y) n) =\n      ∑ d ∈ n.divisors, d ^ 2 * (Nat.totient (n / d)) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "4f3adc9bd7540a9a8f5280fb9eddf3a7c886626a0d2048fcdab49ee0b48c9ace"
+  },
+  "target_id": "proposition"
+}
