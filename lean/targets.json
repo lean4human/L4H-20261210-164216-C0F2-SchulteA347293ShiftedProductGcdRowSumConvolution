@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164216-C0F2-SchulteA347293ShiftedProductGcdRowSumConvolution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $n$, the sum of row $n$ of the OEIS A347293 triangle is the Dirichlet convolution of the square function A000290 and the squared totient function A127473, evaluated at $n$. Equivalently,\n\n$$\n\\sum_{x=0}^{n-1}\\sum_{y=0}^{n-1}\\gcd(1+xy,n)\n=\\sum_{d\\mid n}d^2\\,\\varphi(n/d)^2.\n$$",
+          "title": "Schulte’s OEIS A347293 conjecture on shifted-product gcd row sums",
+          "value": "The identity expresses the row sum through the positive divisors of the row index and Euler’s totient function."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $n$，OEIS A347293 三角阵列第 $n$ 行的行和等于平方函数 A000290 与欧拉函数平方 A127473 的狄利克雷卷积在 $n$ 处的值。等价地，\n\n$$\n\\sum_{x=0}^{n-1}\\sum_{y=0}^{n-1}\\gcd(1+xy,n)\n=\\sum_{d\\mid n}d^2\\,\\varphi(n/d)^2.\n$$",
+          "title": "Schulte 的 OEIS A347293 移位乘积最大公约数行和猜想",
+          "value": "该恒等式用行号的正因数和欧拉函数表示行和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "FORMULA (%F), “Conjecture: Row sums equal Dirichlet convolution of A000290 and A127473.” The triangle is defined in the entry name (%N).",
+        "path": "README.md",
+        "prior_credit": "The fixed Trureturing theorem proves Schulte’s full row-sum identity for every positive natural row index.",
+        "revision": "2c34a5e9b7a356efda1cce77fa65ccf3a33d9933",
+        "sha256": "7906d455c1b080ad51054d22eb7f7cccbdf0fdda9ccdd9af8bab16d673d7a119"
+      },
+      "state": "preparing",
+      "target_digest": "4f3adc9bd7540a9a8f5280fb9eddf3a7c886626a0d2048fcdab49ee0b48c9ace"
+    }
+  }
 }
