@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first row n = 1 has one entry with gcd(1,1) = 1 and one positive divisor. Row zero lies outside the stated positive domain.",
+      "clause": "positive-domain",
+      "conclusion": "For every such n the row sum equals the convolution evaluated at the same n, as expressed by the equality following the binder.",
+      "definitions": "The row number indexes the OEIS A347293 triangle and is the argument of the stated Dirichlet convolution of the square and squared totient sequences.",
+      "dependencies": "Natural numbers under strict positivity represent the positive integers exactly. Mathlib provides the arithmetic and finite sums used in the target.",
+      "hypotheses": "The source NAME has columns 1 through n and COMMENTS explicitly requires n > 0. The sole row hypothesis in Lean is 0 < n.",
+      "nonvacuity": "The domain is inhabited by every natural successor, including the first row explicitly given in the source example.",
+      "quantifiers": "Every positive integer row index is represented exactly by the Lean universal natural-number binder restricted by 0 < n.",
+      "scope_and_credit": "This is Schulte’s FORMULA conjecture for all positive row indices. The fixed Trureturing theorem covers precisely this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is included for both shifted indices and corresponds to original index 1. Each index n−1 corresponds to the original last index n.",
+      "clause": "triangle-and-shifts",
+      "conclusion": "The nested finite sums include every ordered pair x,y in the zero-based ranges with gcd arguments 1 + x * y and n, yielding the complete row sum.",
+      "definitions": "The NAME defines each triangle entry by summing gcd(1+(i−1)(k−1),n) over i. The row sum over k becomes the nested Nat.gcd sum after the index shifts.",
+      "dependencies": "Finset.range n is the natural interval from zero through n−1. Nat.gcd is the gcd of the stated nonnegative arguments.",
+      "hypotheses": "The column condition 1 ≤ k ≤ n and summation limits 1 ≤ i ≤ n become the two Finset.range n membership conditions.",
+      "nonvacuity": "Both index ranges contain zero for every positive n and contain exactly n elements, giving n squared ordered pairs.",
+      "quantifiers": "For each positive n, i and k independently run over all integers from 1 through n. Each translated index runs over Finset.range n.",
+      "scope_and_credit": "The original definition occurs at OEIS NAME line 131. Upstream rowSum at lines 22–24 uses the identical nested sum for the identity weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisors 1 and n occur for every positive n. At n = 1 they coincide and the sole divisor contributes once.",
+      "clause": "divisor-convolution",
+      "conclusion": "The divisor sum of the products is the Dirichlet convolution of the square and squared totient functions evaluated at n.",
+      "definitions": "The A000290 square function evaluated at d and A127473 squared totient evaluated at n/d are exactly the two Lean factors, with the exponent two applied to each.",
+      "dependencies": "The original FORMULA sequence link titles identify the factors. Mathlib supplies Nat.divisors, natural division and Nat.totient.",
+      "hypotheses": "Membership in n.divisors with n positive ensures d is positive and divides n, so the natural quotient n / d is exact and positive.",
+      "nonvacuity": "Every positive n has the divisor 1. Euler’s totient is defined for all complementary positive divisors, including 1 with totient 1.",
+      "quantifiers": "For each positive natural n, the divisor sum runs once over every positive natural divisor d of n.",
+      "scope_and_credit": "Schulte’s FORMULA line 249 specifies these two sequences. The fixed Trureturing result at line 27 gives the identical divisor expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 both sides equal 1 using the single pair and single divisor. No zero row is requested by the source.",
+      "clause": "full-equality",
+      "conclusion": "The frozen equality is exactly the displayed natural-valued identity. After introducing n and its positivity proof, the citation adapter applies result to prove wishpool_target_prop.",
+      "definitions": "The left side is the reindexed NAME row sum and the right side is the FORMULA convolution of the squares and squared totient.",
+      "dependencies": "Mathlib supplies the stated sums and arithmetic functions. Unfolding the transparent upstream rowSum gives the same left side, with the identical right side.",
+      "hypotheses": "Strict positivity is the only hypothesis on n. The required finite ranges and positive divisor membership are encoded within the sums.",
+      "nonvacuity": "Admissible positive rows are inhabited and both arithmetic expressions are defined there. The equation is a universal equality over those concrete rows.",
+      "quantifiers": "The displayed equality holds for every positive natural n, with both ordered-pair indices and the divisor index locally bound in finite sums.",
+      "scope_and_credit": "The OEIS FORMULA labels the identity a conjecture. The archive records its written counting argument in Route lines 48–62 and the full Lean result at lines 26–187. The separate arbitrary-weight COMMENTS claims are outside this selected identity-weight scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8c77ed6f64f13375d3a63b8ac2e7d6663de5fc2315b4f8116d656dfdea79b3ba",
+  "repository": "lean4human/L4H-20261210-164216-C0F2-SchulteA347293ShiftedProductGcdRowSumConvolution",
+  "reviewer_operation": "site-review-npax7CPDMWbF2J8rcKGi3YRYkcv9TQUUslnFtjHHTn8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and assumptions specify the entire FORMULA row-sum conjecture. The positive domain, original triangle definition, two index shifts, divisor domain and totient interpretation are covered by the exact manuscript excerpts and corresponding Lean fragments. The arbitrary-function convolution and multiplicativity in COMMENTS line 204 are distinct source subquestions recorded with their coordinates. The fixed Trureturing result covers the entire selected equality and the OEIS conjecture attribution is preserved.",
+  "source_digest": "7906d455c1b080ad51054d22eb7f7cccbdf0fdda9ccdd9af8bab16d673d7a119",
+  "target_id": "proposition"
+}
