@@ -24,6 +24,30 @@
           "value": "该恒等式用行号的正因数和欧拉函数表示行和。"
         }
       },
+      "review": {
+        "boundary_cases": "The first row n = 1 has precisely one gcd value of 1 and one divisor term of 1. Each shifted index includes zero and n−1. The source prescribes positive row numbers.",
+        "correspondence": {
+          "conclusion": "The double finite gcd sum equals the convolution written as the sum over positive divisors of the square of the divisor times the totient squared of the complementary divisor.",
+          "correspondence": "The actual decoded bilingual fields, frozen English README, original OEIS NAME and FORMULA and the frozen Lean definition agree in all substantive conditions and expressions.",
+          "definitions": "The row sum uses the original triangle definition with both indices shifted by one. A000290 is the squares and A127473 is Euler’s totient squared, as confirmed by the source link titles.",
+          "hypotheses": "The row number ranges over all positive natural numbers. Both summation ranges and positive divisibility are represented internally in the Lean expressions.",
+          "reviewer": "site-review-npax7CPDMWbF2J8rcKGi3YRYkcv9TQUUslnFtjHHTn8",
+          "scope": "The complete FORMULA conjecture for the identity-weight row sum is selected. The arbitrary arithmetic-function convolution and multiplicativity in COMMENTS line 204 are separately recorded source subquestions.",
+          "source_statement": "OEIS A347293 FORMULA explicitly conjectures equality of row sums with the Dirichlet convolution of A000290 and A127473. NAME defines the triangle and COMMENTS makes the positive domain and identity weight explicit."
+        },
+        "dependencies": "The target imports Mathlib and uses BigOperators, Finset.range, Nat.gcd, Nat.divisors and Nat.totient. The citation imports Target and the fixed Trureturing module, whose rowSum unfolds to the target left side.",
+        "domains": "The natural row index is strictly positive. Both zero-based indices and the positive divisors are naturals. The arithmetic expressions and equality are natural-valued.",
+        "evidence": {
+          "audit_sha256": "e331a1a5613ce72b7a56bd4e21bde02ce5f4606a89141eeeb749ce95814ab637",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8c77ed6f64f13375d3a63b8ac2e7d6663de5fc2315b4f8116d656dfdea79b3ba"
+        },
+        "nonvacuity": "Every positive natural number satisfies the sole hypothesis, both finite ranges are nonempty and every admissible n has the divisor 1.",
+        "preparer": "site-publication-2c34a5e9b7a356efda1cce77fa65ccf3a33d9933",
+        "reviewer": "site-review-npax7CPDMWbF2J8rcKGi3YRYkcv9TQUUslnFtjHHTn8",
+        "source_sha256": "7906d455c1b080ad51054d22eb7f7cccbdf0fdda9ccdd9af8bab16d673d7a119",
+        "target_digest": "4f3adc9bd7540a9a8f5280fb9eddf3a7c886626a0d2048fcdab49ee0b48c9ace"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "2c34a5e9b7a356efda1cce77fa65ccf3a33d9933",
         "sha256": "7906d455c1b080ad51054d22eb7f7cccbdf0fdda9ccdd9af8bab16d673d7a119"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4f3adc9bd7540a9a8f5280fb9eddf3a7c886626a0d2048fcdab49ee0b48c9ace"
     }
   }
